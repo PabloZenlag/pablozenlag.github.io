@@ -3,70 +3,86 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zenteno Software — Para negocios y para músicos</title>
-<meta name="description" content="Software independiente hecho en Chile. TaoPos para restaurantes y negocios. AndroFM, sintetizador FM para músicos.">
+<title>Zenteno Software — Negocios, músicos y niños</title>
+<meta name="description" content="Software independiente hecho en Chile: soluciones para negocios, herramientas para músicos y minijuegos para niños.">
 <meta property="og:title" content="Zenteno Software">
-<meta property="og:description" content="TaoPos para negocios. AndroFM para músicos. Hecho en Chile.">
+<meta property="og:description" content="Negocios · Músicos · Niños. Software hecho en Chile.">
 <meta name="theme-color" content="#0e100b">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23556b2f'/><text x='50%25' y='56%25' font-family='Arial' font-weight='800' font-size='26' fill='white' text-anchor='middle' dominant-baseline='middle'>PZ</text></svg>">
 <style>
-  :root{--bg:#0e100b;--text:#f1f3ea;--muted:#a1a890;--olive:#9bb35a;--lcd:#b9d36c}
+  :root{--bg:#0e100b;--text:#f1f3ea;--muted:#a1a890}
   *{box-sizing:border-box}
-  html,body{height:100%}
   body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100vh}
-  header{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:center;padding:22px}
+  header{text-align:center;padding:40px 24px 8px}
   .brand{font-weight:900;letter-spacing:.1em;text-transform:uppercase;font-size:15px}
-  .brand b{color:var(--olive)}
+  .brand b{color:#9bb35a}
+  header h1{margin:28px auto 6px;font-size:clamp(30px,5vw,54px);letter-spacing:-.04em;line-height:1;font-weight:900}
+  header p{margin:0;color:var(--muted);font-size:17px}
 
-  .split{flex:1;display:grid;grid-template-columns:1fr 1fr}
-  @media (max-width:760px){ .split{grid-template-columns:1fr} }
+  .doors{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:32px clamp(16px,3vw,40px) 40px;max-width:1400px;width:100%;margin:0 auto}
+  @media (max-width:860px){ .doors{grid-template-columns:1fr} }
 
-  .door{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(28px,5vw,64px);padding-top:110px;min-height:50vh;text-decoration:none;color:inherit;isolation:isolate}
-  .door::before{content:"";position:absolute;inset:0;z-index:-1;transition:transform .6s ease}
-  .door:hover::before{transform:scale(1.04)}
-  .biz::before{background:radial-gradient(circle at 30% 20%,rgba(155,179,90,.35),transparent 55%),linear-gradient(160deg,#3d4d20,#1d240f)}
-  .mus::before{background:radial-gradient(circle at 70% 20%,rgba(185,211,108,.22),transparent 55%),linear-gradient(200deg,#1c2011,#0b0c09)}
-  .door + .door{border-left:1px solid rgba(255,255,255,.08)}
-  @media (max-width:760px){ .door + .door{border-left:0;border-top:1px solid rgba(255,255,255,.08)} .door{min-height:auto;padding-top:96px} .mus{padding-top:56px} }
+  .door{--acc:#9bb35a;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:440px;padding:32px;border-radius:28px;text-decoration:none;color:inherit;isolation:isolate;border:1px solid rgba(255,255,255,.08);transition:transform .25s,border-color .25s}
+  .door:hover{transform:translateY(-4px);border-color:var(--acc)}
+  .door::before{content:"";position:absolute;inset:0;z-index:-2}
+  .neg{--acc:#9bb35a} .neg::before{background:radial-gradient(circle at 70% 15%,rgba(155,179,90,.4),transparent 55%),linear-gradient(165deg,#3d4d20,#161c0b)}
+  .mus{--acc:#e2a64b} .mus::before{background:radial-gradient(circle at 70% 15%,rgba(226,166,75,.32),transparent 55%),linear-gradient(165deg,#2d2414,#120f09)}
+  .kid{--acc:#ffcf4a;color:#2b2a24} .kid::before{background:#fff6df}
+  @media (max-width:860px){ .door{min-height:300px} }
 
-  .icon{font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--olive);margin-bottom:14px}
-  .mus .icon{color:var(--lcd)}
-  .door h2{margin:0;font-size:clamp(44px,7vw,92px);line-height:.92;letter-spacing:-.05em;font-weight:900}
-  .door p{margin:16px 0 28px;color:var(--muted);font-size:clamp(16px,1.8vw,19px);max-width:380px}
-  .door p strong{color:var(--text)}
-  .go{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;padding:14px 24px;border-radius:999px;font-weight:800;background:var(--olive);color:#10140a;transition:gap .2s}
-  .mus .go{background:transparent;color:var(--text);border:1px solid #3a412a}
+  .label{font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:12px}
+  .kid .label{color:#e0622e}
+  .door h2{margin:0;font-size:clamp(40px,4.5vw,64px);line-height:.95;letter-spacing:-.045em;font-weight:900}
+  .door p{margin:14px 0 24px;color:var(--muted);font-size:17px;max-width:340px}
+  .kid p{color:#6a6658;font-weight:600}
+  .go{align-self:flex-start;display:inline-flex;gap:10px;padding:13px 22px;border-radius:999px;font-weight:800;background:var(--acc);color:#14160e;transition:gap .2s}
+  .kid .go{background:#2b2a24;color:#fff6df}
   .door:hover .go{gap:16px}
 
-  /* decoraciones */
-  .deco{position:absolute;z-index:-1;opacity:.5;pointer-events:none}
-  .grid{top:90px;right:clamp(20px,5vw,60px);display:grid;grid-template-columns:repeat(3,54px);gap:10px}
-  .grid i{height:54px;border-radius:12px;border:2px solid rgba(255,255,255,.18)}
-  .grid i.on{background:rgba(155,179,90,.55);border-color:transparent}
-  .wave{top:110px;left:0;width:100%;height:160px}
-  @media (max-width:760px){ .grid{transform:scale(.7);transform-origin:top right;top:70px} .wave{top:40px;height:110px} }
+  .deco{position:absolute;z-index:-1;pointer-events:none}
+  .grid{top:32px;right:32px;display:grid;grid-template-columns:repeat(3,44px);gap:8px;opacity:.55}
+  .grid i{height:44px;border-radius:10px;border:2px solid rgba(255,255,255,.2)}
+  .grid i.on{background:rgba(155,179,90,.6);border-color:transparent}
+  .wave{top:40px;left:0;width:100%;height:130px;opacity:.6}
+  .blob{border-radius:50%}
+  .k1{width:130px;height:130px;background:#ffcf4a;right:-20px;top:-20px}
+  .k2{width:70px;height:70px;background:#7cc8f2;right:110px;top:50px}
+  .k3{width:56px;height:56px;background:#ff8a7a;right:40px;top:140px}
+  .k4{width:90px;height:90px;background:#9bd27a;left:-25px;top:90px}
 
-  footer{display:flex;justify-content:center;align-items:center;gap:10px;padding:16px;color:var(--muted);font-size:13px;border-top:1px solid rgba(255,255,255,.06)}
+  footer{display:flex;justify-content:center;align-items:center;gap:10px;padding:18px;color:var(--muted);font-size:13px;border-top:1px solid rgba(255,255,255,.06)}
   footer img{width:24px;height:24px;border-radius:50%;object-fit:cover;opacity:.85}
 </style>
 </head>
 <body>
-<header><span class="brand">Zenteno<b>.</b>Software</span></header>
+<header>
+  <span class="brand">Zenteno<b>.</b>Software</span>
+  <h1>¿Qué estás buscando?</h1>
+  <p>Elige tu camino.</p>
+</header>
 
-<main class="split">
-  <a class="door biz" href="negocios/">
+<main class="doors">
+  <a class="door neg" href="negocios/">
     <div class="deco grid" aria-hidden="true"><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i></div>
-    <div class="icon">Para negocios</div>
-    <h2>TaoPos</h2>
-    <p><strong>Punto de venta y comandas</strong> para restaurantes. Windows + Android.</p>
+    <div class="label">💼 Negocios</div>
+    <h2>Para tu<br>negocio</h2>
+    <p>Restaurantes, comercios y bodegas. Ventas, comandas e inventario.</p>
     <span class="go">Entrar →</span>
   </a>
 
   <a class="door mus" href="musicos/">
-    <svg class="deco wave" viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 Q 25 10 50 80 T 100 80 Q 115 40 130 80 T 160 80 Q 185 0 210 80 T 260 80 Q 270 55 280 80 T 300 80 Q 330 5 360 80 T 420 80 Q 430 60 440 80 T 460 80 Q 490 10 520 80 T 580 80 Q 590 50 600 80" fill="none" stroke="#b9d36c" stroke-width="2.5"/></svg>
-    <div class="icon">Para músicos</div>
-    <h2>AndroFM</h2>
-    <p><strong>Sintetizador FM</strong> para Android. El sonido de los 80 en tu bolsillo.</p>
+    <svg class="deco wave" viewBox="0 0 400 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0 65 Q 20 5 40 65 T 80 65 Q 92 35 104 65 T 128 65 Q 148 0 168 65 T 208 65 Q 216 45 224 65 T 240 65 Q 264 5 288 65 T 336 65 Q 344 45 352 65 T 368 65 Q 384 20 400 65" fill="none" stroke="#e2a64b" stroke-width="2.5"/></svg>
+    <div class="label">🎹 Músicos</div>
+    <h2>Para<br>músicos</h2>
+    <p>Sintetizadores y plugins VST. Android y Windows.</p>
+    <span class="go">Entrar →</span>
+  </a>
+
+  <a class="door kid" href="juegos/">
+    <i class="deco blob k1"></i><i class="deco blob k2"></i><i class="deco blob k3"></i><i class="deco blob k4"></i>
+    <div class="label">🧸 Niños</div>
+    <h2>Mini&shy;juegos</h2>
+    <p>Para niños de 3 a 5 años y más. Jugar y aprender.</p>
     <span class="go">Entrar →</span>
   </a>
 </main>

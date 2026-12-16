@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AndroFM — Sintetizador FM para Android</title>
+<meta name="description" content="AndroFM: sintetizador de síntesis FM para Android. El sonido FM de los 80 en tu bolsillo. Hecho en Chile.">
+<meta property="og:title" content="AndroFM — Sintetizador FM para Android">
+<meta property="og:description" content="El sonido FM de los 80, en tu bolsillo.">
+<meta name="theme-color" content="#0b0c09">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b0c09'/><text x='50%25' y='56%25' font-family='Arial' font-weight='800' font-size='24' fill='%23b9d36c' text-anchor='middle' dominant-baseline='middle'>FM</text></svg>">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  :root{
+    --bg:#0b0c09; --card:#16180f; --line:#272b1c; --text:#eef1e4; --muted:#979e85;
+    --lcd:#b9d36c; --lcd-dim:#4a5a22; --olive-ink:#10140a; --max:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:var(--max);margin:0 auto;padding-left:24px;padding-right:24px}
+  .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+
+  header{position:sticky;top:0;z-index:20;background:rgba(11,12,9,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  nav{height:64px;display:flex;align-items:center;justify-content:space-between}
+  .brand{font-weight:900;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;font-size:15px;color:var(--text)}
+  .brand b{color:var(--lcd)}
+  .menu{display:flex;align-items:center;gap:24px;list-style:none;margin:0;padding:0}
+  .menu a{text-decoration:none;color:var(--muted);font-weight:600;font-size:14px}
+  .menu a:hover{color:var(--text)}
+  .menu .cta{background:var(--lcd);color:var(--olive-ink);padding:9px 16px;border-radius:999px}
+  @media (max-width:640px){ .menu li.hide-sm{display:none} }
+
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:800;text-decoration:none;font-size:16px;border:1px solid transparent;transition:transform .15s,filter .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-main{background:var(--lcd);color:var(--olive-ink)}
+  .btn-main:hover{filter:brightness(1.08)}
+  .btn-line{border-color:#3a412a;color:var(--text)}
+  .btn-line:hover{border-color:var(--lcd)}
+
+  /* HERO */
+  .hero{position:relative;overflow:hidden;padding:88px 0 60px;text-align:center}
+  .hero::before{content:"";position:absolute;inset:-20% -10% auto;height:640px;background:radial-gradient(closest-side,rgba(185,211,108,.22),transparent 70%);pointer-events:none}
+  .wave{position:absolute;left:0;right:0;top:120px;height:260px;opacity:.16;pointer-events:none}
+  .tag{position:relative;display:inline-block;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--lcd);border:1px solid #3a412a;border-radius:999px;padding:6px 14px}
+  .hero h1{position:relative;font-size:clamp(52px,10vw,124px);line-height:.92;letter-spacing:-.05em;margin:22px 0 18px;font-weight:900}
+  .hero h1 span{color:var(--lcd)}
+  .lead{position:relative;font-size:clamp(18px,2.2vw,22px);color:var(--muted);margin:0 auto 34px;max-width:540px}
+  .actions{position:relative;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+  /* SINTE (mockup) */
+  .synth{position:relative;margin:64px auto 0;max-width:960px;background:linear-gradient(180deg,#2a2d22,#1a1c14);border-radius:22px;padding:22px;box-shadow:0 50px 100px -30px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px #33382a;text-align:left}
+  .top{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:stretch}
+  .lcd{background:#1d2410;border-radius:10px;padding:16px 18px;box-shadow:inset 0 2px 10px rgba(0,0,0,.6);color:var(--lcd);display:flex;flex-direction:column;justify-content:space-between;min-height:130px}
+  .lcd .row{display:flex;justify-content:space-between;font-size:13px;opacity:.75;letter-spacing:.08em}
+  .lcd .name{font-size:clamp(20px,3vw,30px);font-weight:700;letter-spacing:.06em;text-shadow:0 0 12px rgba(185,211,108,.45)}
+  .lcd svg{width:100%;height:36px}
+  .ops{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .op{background:#12140d;border-radius:10px;padding:12px 8px;text-align:center;border:1px solid #2c3121}
+  .op small{display:block;font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--muted);margin-bottom:8px}
+  .knob{width:46px;height:46px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4a4f3c,#1c1e15 70%);box-shadow:0 4px 10px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12);position:relative}
+  .knob::after{content:"";position:absolute;left:50%;top:5px;width:3px;height:14px;margin-left:-1.5px;border-radius:2px;background:var(--lcd);transform-origin:50% 18px;transform:rotate(var(--r,0deg))}
+  .op .v{display:block;margin-top:8px;font-size:12px;color:var(--lcd)}
+  .keys{display:flex;margin-top:20px;height:120px;position:relative;border-radius:8px;overflow:hidden;background:#0c0d09;padding:6px 6px 0}
+  .keys .w{flex:1;background:linear-gradient(180deg,#f2f2ea,#d9dbcf);margin:0 1px;border-radius:0 0 5px 5px;box-shadow:inset 0 -6px 0 #c3c6b6}
+  .keys .w.on{background:linear-gradient(180deg,#d7ea9a,#b9d36c);box-shadow:inset 0 -6px 0 #8fa848}
+  .keys .b{position:absolute;top:6px;width:calc((100% - 12px)/21*0.62);height:62%;background:linear-gradient(180deg,#2b2e22,#0f100b);border-radius:0 0 4px 4px;margin-left:calc((100% - 12px)/21*-0.31)}
+  @media (max-width:760px){ .top{grid-template-columns:1fr} .keys{height:90px} }
+
+  /* FEATURES */
+  section{padding:96px 0}
+  .kicker{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--lcd);margin:0 0 12px}
+  h2{font-size:clamp(34px,5vw,60px);line-height:1;letter-spacing:-.035em;margin:0 0 48px;font-weight:900;max-width:760px}
+  .feats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media (max-width:900px){ .feats{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:480px){ .feats{grid-template-columns:1fr} }
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+  .feat .ic{width:46px;height:46px;border-radius:12px;background:rgba(185,211,108,.12);display:grid;place-items:center;font-size:22px;margin-bottom:18px}
+  .feat h3{margin:0 0 6px;font-size:19px}
+  .feat p{margin:0;color:var(--muted);font-size:15px}
+
+  .band{background:linear-gradient(120deg,#2b3514,#4a5a22 55%,#6c8231);border-radius:28px;padding:56px 40px;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+  .band h2{margin:0;font-size:clamp(30px,4vw,48px);color:#fff}
+  .band p{margin:8px 0 0;color:#e1ebc4;font-size:17px}
+  .band .btn-main{background:#fff;color:#2b3514}
+
+  footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .maker{display:flex;align-items:center;gap:10px}
+  .maker img{width:28px;height:28px;border-radius:50%;object-fit:cover;opacity:.85}
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--text)}
+</style>
+</head>
+<body>
+
+<header class="znav"><div class="znav-in">
+  <a class="znav-brand" href="../../">Zenteno<b>.</b>Software</a>
+  <ul class="znav-tabs">
+    <li><a class="t-neg" href="../../negocios/">💼 Negocios</a></li>
+    <li><a class="t-mus" href="../../musicos/" aria-current="page">🎹 Músicos</a></li>
+    <li><a class="t-kid" href="../../juegos/">🧸 Niños</a></li>
+  </ul>
+</div></header>
+
+<main>
+  <section class="hero">
+    <svg class="wave" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true"><path d="M0 130 Q 50 20 100 130 T 200 130 Q 230 60 260 130 T 320 130 Q 360 -10 400 130 T 480 130 Q 500 90 520 130 T 560 130 Q 620 0 680 130 T 800 130 Q 820 100 840 130 T 880 130 Q 940 10 1000 130 T 1120 130 Q 1160 70 1200 130" fill="none" stroke="#b9d36c" stroke-width="3"/></svg>
+    <div class="wrap">
+      <span class="tag">Para músicos · Android</span>
+      <h1>Síntesis FM<br><span>en tu bolsillo.</span></h1>
+      <p class="lead">AndroFM: el sonido FM que definió los 80, en tu teléfono.</p>
+      <div class="actions">
+        <a class="btn btn-main" href="#avisame">Avísame cuando salga</a>
+        <a class="btn btn-line" href="#sonido">Ver más</a>
+      </div>
+
+      <div class="synth" aria-hidden="true">
+        <div class="top">
+          <div class="lcd mono">
+            <div class="row"><span>PATCH 01</span><span>ALG 5</span></div>
+            <div class="name">E.PIANO 1</div>
+            <svg viewBox="0 0 300 36" preserveAspectRatio="none"><path d="M0 18 Q 8 2 16 18 T 32 18 Q 36 10 40 18 T 48 18 Q 58 -2 68 18 T 88 18 Q 92 12 96 18 T 104 18 Q 114 0 124 18 T 144 18 Q 148 10 152 18 T 160 18 Q 170 -2 180 18 T 200 18 Q 204 12 208 18 T 216 18 Q 226 0 236 18 T 256 18 Q 260 10 264 18 T 272 18 Q 286 2 300 18" fill="none" stroke="#b9d36c" stroke-width="2"/></svg>
+          </div>
+          <div class="ops mono">
+            <div class="op"><small>OP 1</small><div class="knob" style="--r:-40deg"></div><span class="v">99</span></div>
+            <div class="op"><small>OP 2</small><div class="knob" style="--r:30deg"></div><span class="v">74</span></div>
+            <div class="op"><small>OP 3</small><div class="knob" style="--r:95deg"></div><span class="v">58</span></div>
+            <div class="op"><small>OP 4</small><div class="knob" style="--r:-110deg"></div><span class="v">82</span></div>
+          </div>
+        </div>
+        <div class="keys">
+          <div class="w"></div><div class="w"></div><div class="w on"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div>
+          <div class="w on"></div><div class="w"></div><div class="w"></div><div class="w on"></div><div class="w"></div><div class="w"></div><div class="w"></div>
+          <div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div>
+          <!-- teclas negras -->
+          <i class="b" style="left:calc(6px + (100% - 12px)/21*1)"></i><i class="b" style="left:calc(6px + (100% - 12px)/21*2)"></i>
+          <i class="b" style="left:calc(6px + (100% - 12px)/21*4)"></i><i class="b" style="left:calc(6px + (100% - 12px)/21*5)"></i><i class="b" style="left:calc(6px + (100% - 12px)/21*6)"></i>
+          <i class="b" style="left:calc(6px + (100% - 12px)/21*8)"></i><i class="b" style="left:calc(6px + (100% - 12px)/21*9)"></i>
+          <i class="b" style="left:calc(6px + (100% - 12px)/21*11)"></i><i class="b" style="left:calc(6px + (100% - 12px)/21*12)"></i><i class="b" style="left:calc(6px + (100% - 12px)/21*13)"></i>
+          <i class="b" style="left:calc(6px + (100% - 12px)/21*15)"></i><i class="b" style="left:calc(6px + (100% - 12px)/21*16)"></i>
+          <i class="b" style="left:calc(6px + (100% - 12px)/21*18)"></i><i class="b" style="left:calc(6px + (100% - 12px)/21*19)"></i><i class="b" style="left:calc(6px + (100% - 12px)/21*20)"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sonido">
+    <div class="wrap">
+      <p class="kicker">AndroFM</p>
+      <h2>Brillante. Metálico. Inconfundible.</h2>
+      <div class="feats">
+        <div class="feat"><div class="ic">〰️</div><h3>Síntesis FM</h3><p>Operadores que se modulan entre sí. Campanas, bajos y pianos eléctricos.</p></div>
+        <div class="feat"><div class="ic">🎹</div><h3>Teclado táctil</h3><p>Toca directo en la pantalla, donde estés.</p></div>
+        <div class="feat"><div class="ic">🎛️</div><h3>Diseña tu sonido</h3><p>Ajusta cada operador y crea tus propios timbres.</p></div>
+        <div class="feat"><div class="ic">🇨🇱</div><h3>Hecho en Chile</h3><p>Desarrollo independiente, con oído de músico.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="avisame" style="padding-top:0">
+    <div class="wrap">
+      <div class="band">
+        <div>
+          <h2>Muy pronto en Android.</h2>
+          <p>Sé de los primeros en probar AndroFM.</p>
+        </div>
+        <!-- EDITAR: cambia por tu correo o WhatsApp -->
+        <a class="btn btn-main" href="https://github.com/PabloZenlag" target="_blank" rel="noopener">Avísame</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="maker"><img src="../../img/avatar.jpg" alt="Pablo Zenteno" width="28" height="28">Hecho por Pablo Zenteno · Desarrollador independiente · Chile</div>
+    <a href="../">← Todo para músicos</a>
+  </div>
+</footer>
+</body>
+</html>
