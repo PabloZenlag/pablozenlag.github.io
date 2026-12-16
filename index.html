@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Andro FM — Sintetizador FM para Android</title>
 <meta name="description" content="Andro FM: sintetizador FM para Android. 3.649 sonidos de los 80, 6 operadores, 32 algoritmos, MIDI USB y Bluetooth. Compra y descarga directa.">
@@ -12,69 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14180a">
 <link rel="icon" type="image/png" href="img/favicon.png">
-<style>
-  :root{--bg:#14180a;--bg2:#1b2010;--card:#1f2512;--line:#323b1c;--text:#eef3dc;--muted:#a7b08c;--lime:#b8e43a;--ink:#141a05;--max:1120px}
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:var(--max);margin:0 auto;padding-left:20px;padding-right:20px}
-  a{color:var(--lime)}
-
-  /* AFICHE */
-  .poster{background:#161b0b}
-  .poster img{display:block;width:100%;max-width:1920px;height:auto;margin:0 auto}
-
-  /* COMPRA */
-  .buy{position:relative;margin-top:-1px;padding:44px 0 56px;text-align:center;background:linear-gradient(180deg,#161b0b,var(--bg))}
-  .buy h1{margin:0 0 12px;font-size:clamp(28px,4.5vw,44px);letter-spacing:-.03em;line-height:1.1}
-  .buy h1 span{color:var(--lime)}
-  .buy p.lead{margin:0 auto 28px;max-width:620px;color:var(--muted);font-size:clamp(16px,2vw,19px)}
-  .buy p.lead b{color:var(--text)}
-  .cta{display:inline-flex;align-items:center;gap:12px;padding:20px 40px;border-radius:999px;background:var(--lime);color:var(--ink);font-weight:900;font-size:clamp(18px,2.4vw,22px);text-decoration:none;border:0;cursor:pointer;box-shadow:0 18px 44px -14px rgba(184,228,58,.65);transition:transform .2s,filter .2s}
-  .cta:hover{transform:translateY(-2px);filter:brightness(1.06)}
-  .cta .price{background:rgba(20,26,5,.14);padding:4px 12px;border-radius:999px;font-size:.85em}
-  .secure{margin:16px 0 0;color:var(--muted);font-size:14px}
-  .secure span{white-space:nowrap}
-  .req{margin:6px 0 0;color:var(--muted);font-size:13px}
-
-  /* SECCIONES */
-  section{padding:56px 0;border-top:1px solid var(--line)}
-  h2{margin:0 0 24px;font-size:clamp(24px,3.4vw,34px);letter-spacing:-.02em;text-align:center}
-  .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  @media (max-width:820px){ .feats{grid-template-columns:repeat(2,1fr)} }
-  @media (max-width:480px){ .feats{grid-template-columns:1fr} }
-  .feat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
-  .feat b{display:block;color:var(--lime);font-size:20px;margin-bottom:2px}
-  .feat span{color:var(--muted);font-size:15px}
-
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s}
-  @media (max-width:760px){ .steps{grid-template-columns:1fr} }
-  .step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
-  .step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:rgba(184,228,58,.14);color:var(--lime);font-weight:900;margin-bottom:12px}
-  .step h3{margin:0 0 4px;font-size:18px}
-  .step p{margin:0;color:var(--muted);font-size:15px}
-
-  .faq{max-width:760px;margin:0 auto}
-  details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:10px}
-  summary{cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:12px}
-  summary::after{content:"+";color:var(--lime);font-size:20px;line-height:1}
-  details[open] summary::after{content:"–"}
-  details p,details ol{margin:10px 0 0;color:var(--muted);font-size:15px}
-  details ol{padding-left:20px}
-
-  .again{text-align:center}
-
-  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px;text-align:center}
-  footer img{width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px}
-
-  /* Aviso mientras no hay enlace de pago */
-  .modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:20px;background:rgba(5,7,2,.7);backdrop-filter:blur(6px)}
-  .modal.show{display:grid}
-  .modal div{max-width:400px;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:28px;text-align:center}
-  .modal h3{margin:0 0 8px;font-size:22px}
-  .modal p{margin:0 0 20px;color:var(--muted)}
-  .modal button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:12px 26px;background:var(--lime);color:var(--ink);cursor:pointer}
-</style>
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 
@@ -144,21 +84,6 @@
   <div><h3 id="soon-t">¡Muy pronto!</h3><p>La venta de Andro FM abre en los próximos días.</p><button type="button">Entendido</button></div>
 </div>
 
-<script>
-  /* ===== CONFIGURACIÓN DE VENTA =====
-     CHECKOUT: pega aquí el enlace de pago de tu producto (Gumroad, Lemon Squeezy, etc.).
-     PRICE:    el precio que se muestra en el botón, por ejemplo "$4.990". Déjalo vacío para no mostrarlo. */
-  var CHECKOUT = "";
-  var PRICE = "";
-
-  var btns=[document.getElementById('buy')].concat([].slice.call(document.querySelectorAll('[data-buy]')));
-  var modal=document.getElementById('soon');
-  if(PRICE){var p=document.getElementById('price');p.textContent=PRICE;p.hidden=false;}
-  btns.forEach(function(b){
-    if(CHECKOUT){b.href=CHECKOUT;}
-    else{b.addEventListener('click',function(e){e.preventDefault();modal.classList.add('show');});}
-  });
-  modal.addEventListener('click',function(e){if(e.target===modal||e.target.tagName==='BUTTON')modal.classList.remove('show');});
-</script>
+<script src="js/main.js" defer></script>
 </body>
 </html>
