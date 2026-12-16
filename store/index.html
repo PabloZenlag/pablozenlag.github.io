@@ -8,7 +8,8 @@
 <meta property="og:title" content="Zentore">
 <meta property="og:description" content="Apps para negocios, músicos y niños. Hecho en Chile.">
 <meta name="theme-color" content="#0e100b">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%239bb35a'/><text x='50%25' y='56%25' font-family='Arial' font-weight='800' font-size='26' fill='%2310140a' text-anchor='middle' dominant-baseline='middle'>Z</text></svg>">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <style>
   :root{--bg:#0e100b;--card:#181b13;--card2:#1f2318;--line:#2a3020;--text:#f1f3ea;--muted:#9ea58d;--olive:#9bb35a;--ink:#10140a;--amber:#e2a64b;--kid:#ffcf4a;--max:1180px}
   *{box-sizing:border-box}
@@ -23,7 +24,7 @@
   header{position:sticky;top:0;z-index:30;background:rgba(14,16,11,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
   nav{height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px}
   .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:15px;text-decoration:none}
-  .brand .logo{width:34px;height:34px;border-radius:10px;background:var(--olive);color:var(--ink);display:grid;place-items:center;font-size:13px}
+  .brand .logo{width:36px;height:36px;border-radius:10px;border:1px solid rgba(155,179,90,.3);display:block}
   .brand b{color:var(--olive)}
   .search{flex:1;max-width:380px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 16px;color:var(--muted);font-size:14px}
   .acct{display:flex;gap:8px}
@@ -151,7 +152,7 @@
 <header>
   <div class="wrap">
     <nav>
-      <a class="brand" href="./"><span class="logo">Z</span><span>Zen<b>tore</b></span></a>
+      <a class="brand" href="./"><img class="logo" src="../img/logo-z.png" alt="" width="36" height="36"><span>Zen<b>tore</b></span></a>
       <label class="search">🔍 <input id="q" type="search" placeholder="Buscar apps…" aria-label="Buscar apps"></label>
       <div class="acct">
         <a class="pill main" href="#contacto">Contacto</a>
