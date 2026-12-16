@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pablo Zenteno — Desarrollo independiente</title>
+<meta name="description" content="Aplicaciones para Android y programas para Windows creados por Pablo Zenteno, desarrollador independiente.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f766e'/><text x='50%25' y='56%25' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle' dominant-baseline='middle'>PZ</text></svg>">
+<style>
+  :root{
+    --bg:#f7f7f5; --surface:#ffffff; --text:#1c1f23; --muted:#5d6670;
+    --line:#e3e5e8; --accent:#0f766e; --accent-ink:#ffffff; --accent-soft:#e6f3f1;
+    --radius:16px; --max:1080px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#111417; --surface:#191d21; --text:#e9ecef; --muted:#9aa4ad;
+      --line:#2a3037; --accent:#2dd4bf; --accent-ink:#06201d; --accent-soft:#16302d;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:var(--accent)}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+
+  /* Navegación */
+  header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:var(--text)}
+  .logo{width:34px;height:34px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:14px;font-weight:800}
+  .menu{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+  .menu a{display:block;padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:500}
+  .menu a:hover{background:var(--accent-soft);color:var(--text)}
+  @media (max-width:640px){ .menu li.hide-sm{display:none} .menu a{padding:8px 8px;font-size:15px} }
+  @media (max-width:420px){ .brand-name{display:none} }
+
+  /* Portada */
+  .hero{padding-top:72px;padding-bottom:56px}
+  .eyebrow{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:14px;padding:4px 12px;border-radius:999px}
+  h1{font-size:clamp(32px,5vw,52px);line-height:1.1;margin:16px 0 12px;letter-spacing:-.02em}
+  .lead{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:640px;margin:0 0 28px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid transparent;font-size:16px}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{filter:brightness(1.08)}
+  .btn-ghost{border-color:var(--line);color:var(--text);background:var(--surface)}
+  .btn-ghost:hover{border-color:var(--accent)}
+  .btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
+
+  /* Secciones */
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(24px,3vw,32px);margin:0 0 8px;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0 0 28px}
+
+  /* Ficha de app */
+  .app{display:grid;grid-template-columns:1fr 1fr;gap:32px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  @media (max-width:800px){ .app{grid-template-columns:1fr} }
+  .app-head{display:flex;gap:16px;align-items:center;margin-bottom:12px}
+  .app-icon{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,var(--accent),#0891b2);display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;flex:none}
+  .app h3{margin:0;font-size:24px}
+  .tag{font-size:13px;color:var(--muted)}
+  .specs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0;padding:0;list-style:none}
+  .specs li{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+  .specs b{display:block;color:var(--muted);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-content:start}
+  .shot{aspect-ratio:9/19;border-radius:14px;border:1px dashed var(--line);background:var(--bg);display:grid;place-items:center;color:var(--muted);font-size:13px;text-align:center;padding:8px}
+  .shot img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+  details{margin-top:16px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--bg)}
+  summary{cursor:pointer;font-weight:600}
+  details ol{margin:10px 0 4px;padding-left:20px;color:var(--muted)}
+
+  /* Windows: próximamente */
+  .soon{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;gap:20px;align-items:center}
+  .soon .app-icon{background:linear-gradient(135deg,#475569,#64748b)}
+  @media (max-width:560px){ .soon{flex-direction:column;align-items:flex-start} }
+
+  /* Sobre mí y contacto */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media (max-width:800px){ .grid2{grid-template-columns:1fr} }
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .card h3{margin-top:0}
+
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav aria-label="Principal">
+      <a class="brand" href="#inicio"><span class="logo" aria-hidden="true">PZ</span><span class="brand-name">Pablo Zenteno</span></a>
+      <ul class="menu">
+        <li><a href="#android">Android</a></li>
+        <li><a href="#windows">Windows</a></li>
+        <li class="hide-sm"><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="wrap hero">
+    <span class="eyebrow">Desarrollo independiente</span>
+    <h1>Herramientas útiles, rápidas<br>y hechas con cariño.</h1>
+    <p class="lead">¡Hola! Soy Pablo Zenteno, desarrollador independiente. Entre código, música y experimentos digitales, creo aplicaciones para Android y programas para Windows.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#android">Apps para Android</a>
+      <a class="btn btn-ghost" href="#windows">Programas para Windows</a>
+    </div>
+  </div>
+
+  <!-- ANDROID -->
+  <section id="android">
+    <div class="wrap">
+      <h2>Apps para Android</h2>
+      <p class="sub">Descarga directa, sin intermediarios.</p>
+
+      <article class="app">
+        <div>
+          <div class="app-head">
+            <div class="app-icon" aria-hidden="true">FM</div>
+            <div>
+              <h3>AndroFM</h3>
+              <span class="tag">App para Android</span>
+            </div>
+          </div>
+          <!-- EDITAR: describe en una o dos frases qué hace la app -->
+          <p>[Describe aquí en una o dos frases qué hace AndroFM y por qué alguien debería probarla.]</p>
+
+          <ul class="specs">
+            <li><b>Versión</b>[x.x]</li>
+            <li><b>Tamaño</b>[xx MB]</li>
+            <li><b>Requiere</b>Android [x] o superior</li>
+            <li><b>Actualizada</b>[fecha]</li>
+          </ul>
+
+          <!-- EDITAR: pon el enlace real de descarga en href (Drive, GitHub Releases o Google Play) -->
+          <a class="btn btn-primary" href="#" download>⬇ Descargar AndroFM</a>
+
+          <details>
+            <summary>¿Cómo instalar el APK?</summary>
+            <ol>
+              <li>Descarga el archivo desde el botón de arriba.</li>
+              <li>Ábrelo desde la notificación o desde la carpeta Descargas.</li>
+              <li>Si Android lo pide, permite «Instalar apps de fuentes desconocidas» solo para esta instalación.</li>
+              <li>Pulsa «Instalar» y listo.</li>
+            </ol>
+          </details>
+          <details>
+            <summary>Permisos que usa</summary>
+            <!-- EDITAR: lista los permisos reales -->
+            <ol>
+              <li>[Permiso] — [para qué lo usa]</li>
+            </ol>
+          </details>
+        </div>
+
+        <!-- EDITAR: reemplaza cada .shot por <div class="shot"><img src="captura1.png" alt="Pantalla principal de AndroFM"></div> -->
+        <div class="shots" aria-label="Capturas de pantalla">
+          <div class="shot">Captura 1</div>
+          <div class="shot">Captura 2</div>
+          <div class="shot">Captura 3</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- WINDOWS -->
+  <section id="windows">
+    <div class="wrap">
+      <h2>Programas para Windows</h2>
+      <p class="sub">Herramientas de escritorio ligeras y directas.</p>
+      <div class="soon">
+        <div class="app-icon" aria-hidden="true">⊞</div>
+        <div>
+          <h3 style="margin:0 0 4px">Muy pronto</h3>
+          <p style="margin:0;color:var(--muted)">Estoy trabajando en nuevas herramientas para Windows. ¡Pronto estarán disponibles aquí!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE MÍ -->
+  <section id="sobre-mi">
+    <div class="wrap grid2">
+      <div>
+        <h2>Sobre mí</h2>
+        <p>No hay una gran empresa detrás de esto: solo las ganas de crear herramientas útiles y bien hechas. Cada app nace de una necesidad real, se prueba a fondo y se mejora con los comentarios de quienes la usan.</p>
+      </div>
+      <div class="card">
+        <h3>Privacidad</h3>
+        <!-- EDITAR: ajusta según lo que realmente haga tu app -->
+        <p style="margin-bottom:0">Mis aplicaciones no venden ni comparten tus datos personales. Si alguna necesita un permiso especial, se indica claramente en su ficha y se explica para qué se usa.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="wrap">
+      <h2>Contacto</h2>
+      <p class="sub">¿Encontraste un error o tienes una sugerencia? Me encantará leerte.</p>
+      <div class="actions">
+        <!-- EDITAR: cambia por tu correo de soporte -->
+        <a class="btn btn-primary" href="mailto:soporte@ejemplo.com?subject=Consulta%20desde%20la%20web">✉ Escríbeme</a>
+        <!-- EDITAR: enlace a tu GitHub u otra red, o borra esta línea -->
+        <a class="btn btn-ghost" href="#">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y"></span> Pablo Zenteno · Desarrollo independiente</span>
+    <a href="#inicio">Volver arriba ↑</a>
+  </div>
+</footer>
+
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
