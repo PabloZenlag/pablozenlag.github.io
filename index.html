@@ -22,7 +22,7 @@
   @media (prefers-reduced-motion:reduce){ .box{animation:none} }
 
   .logo{width:84px;height:84px;margin:0 auto 26px;border-radius:24px;background:var(--olive);color:var(--ink);display:grid;place-items:center;font-weight:900;font-size:30px;box-shadow:0 20px 50px -15px rgba(155,179,90,.55)}
-  h1{margin:0 0 16px;font-size:clamp(44px,9vw,84px);line-height:.95;letter-spacing:-.045em;font-weight:900}
+  h1{margin:0 0 18px;font-size:clamp(40px,8vw,76px);line-height:.95;letter-spacing:-.045em;font-weight:900}
   h1 span{color:var(--olive)}
   .welcome{margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--olive)}
   .lead{margin:0 auto 32px;font-size:clamp(16px,2.2vw,18px);color:var(--muted);line-height:1.45;max-width:520px}
@@ -47,19 +47,11 @@
 <main>
   <div class="box">
     <div class="logo" aria-hidden="true">Z</div>
-    <h1>Zen<span>tore</span></h1>
-    <p class="welcome">Bienvenido a Zentore</p>
-    <p class="lead">Una tienda de <strong>apps y software</strong> de muchas categorías: negocios, música y juegos para niños. Todo creado por <strong>Pablo Zenteno</strong>, desarrollador chileno.</p>
-    <a class="go" href="store/">Ir a Zentore <span aria-hidden="true">→</span></a>
-    <p class="web">🌐 No tienes que descargar ni instalar nada para recorrer la tienda: <b>todo funciona desde esta página.</b></p>
-    <nav class="cats" aria-label="Categorías">
-      <a href="store/?c=negocios">💼 Negocios</a>
-      <a href="store/?c=musicos">🎹 Músicos</a>
-      <a href="store/?c=ninos">🧸 Niños</a>
-    </nav>
+    <h1>Bienvenido a<br>Zen<span>tore</span></h1>
+    <p class="lead">Acá encontrarás productos del desarrollador <strong>Pablo Zenteno</strong>.</p>
+    <a class="go" href="store/">Ingresar a Zentore <span aria-hidden="true">→</span></a>
   </div>
 </main>
-<footer><img src="img/avatar.jpg" alt="Pablo Zenteno" width="24" height="24">Hecho por Pablo Zenteno · Chile 🇨🇱</footer>
 <script src="assets/kiosk.js" data-ask></script>
 </body>
 </html>
