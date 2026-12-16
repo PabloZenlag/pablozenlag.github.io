@@ -131,7 +131,7 @@
 <body>
 
 <header class="znav"><div class="znav-in">
-  <a class="znav-brand" href="../../">Zenteno<b>.</b>Software</a>
+  <div class="znav-left"><a class="znav-home" href="../../">← Inicio</a><a class="znav-brand" href="../../">Zenteno<b>.</b>Software</a></div>
   <ul class="znav-tabs">
     <li><a class="t-neg" href="../../negocios/" aria-current="page">💼 Negocios</a></li>
     <li><a class="t-mus" href="../../musicos/">🎹 Músicos</a></li>
@@ -239,5 +239,7 @@
 </footer>
 
 <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+<a class="ztop" href="#" aria-label="Volver arriba">↑</a>
+<script>(function(){var b=document.querySelector('.ztop');addEventListener('scroll',function(){b.classList.toggle('show',scrollY>500)},{passive:true});b.addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:'smooth'})})})();</script>
 </body>
 </html>

@@ -53,3 +53,13 @@
 .cat-foot .maker{display:flex;align-items:center;gap:10px}
 .cat-foot img{width:26px;height:26px;border-radius:50%;object-fit:cover;opacity:.85}
 .cat-foot a{color:#a1a890;text-decoration:none}
+
+/* Botón "Inicio" en el menú */
+.znav-left{display:flex;align-items:center;gap:14px}
+.znav-home{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#f1f3ea;font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid #3a412a;white-space:nowrap}
+.znav-home:hover{border-color:#9bb35a;color:#9bb35a}
+@media (max-width:640px){ .znav-left{width:100%;justify-content:space-between} .znav-home{padding:6px 12px;font-size:13px} }
+
+/* Botón flotante "volver arriba" */
+.ztop{position:fixed;right:20px;bottom:20px;z-index:60;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#9bb35a;color:#10140a;font-size:24px;font-weight:900;text-decoration:none;box-shadow:0 10px 25px -8px rgba(0,0,0,.6);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
+.ztop.show{opacity:1;transform:none;pointer-events:auto}
