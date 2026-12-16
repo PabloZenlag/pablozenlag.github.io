@@ -145,6 +145,10 @@
   a.btn,a.pill{text-decoration:none}
   .ztop{position:fixed;right:20px;bottom:20px;z-index:60;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--olive);color:var(--ink);font-size:24px;font-weight:900;text-decoration:none;box-shadow:0 10px 25px -8px rgba(0,0,0,.6);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
   .ztop.show{opacity:1;transform:none;pointer-events:auto}
+  a.get{text-decoration:none;display:inline-block}
+  .howto{font-size:13px;color:var(--muted)}
+  .howto summary{cursor:pointer;font-weight:700;color:var(--olive)}
+  .howto ol{margin:8px 0 0;padding-left:18px;display:grid;gap:4px}
 </style>
 </head>
 <body>
@@ -220,8 +224,9 @@
         <article class="app mus" data-c="mus">
           <div class="app-top"><div class="ico">FM</div><div><h4>AndroFM</h4><div class="cat">Músicos · Sintetizador FM</div></div></div>
           <p>El sonido FM de los 80 en tu teléfono.</p>
-          <div class="chips"><span class="chip">ANDROID</span></div>
-          <div class="app-foot"><span class="cost inpass">Próximamente</span><button class="get notify">Avísame</button></div>
+          <div class="chips"><span class="chip">ANDROID 5.0+</span><span class="chip">v2.1</span><span class="chip">2,2 MB</span></div>
+          <div class="app-foot"><span class="cost free">Versión de prueba</span><a class="get" href="../descargas/AndroFM-v2.1.apk" download>Descargar APK</a></div>
+          <details class="howto"><summary>¿Cómo instalar?</summary><ol><li>Toca «Descargar APK» desde tu teléfono Android.</li><li>Abre el archivo descargado.</li><li>Si Android lo pide, permite «Instalar apps desconocidas» para tu navegador.</li><li>Toca «Instalar».</li></ol></details>
         </article>
         <article class="app mus" data-c="mus">
           <div class="app-top"><div class="ico">VST</div><div><h4>Plugin VST</h4><div class="cat">Músicos · Para tu DAW</div></div></div>
