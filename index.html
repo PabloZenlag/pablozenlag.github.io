@@ -33,7 +33,7 @@
   header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
   nav{display:flex;align-items:center;justify-content:space-between;height:64px}
   .brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:var(--text)}
-  .logo{width:36px;height:36px;border-radius:10px;background:var(--olive);color:var(--olive-ink);display:grid;place-items:center;font-size:14px;font-weight:800}
+  .avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--olive);display:block}
   .menu{display:flex;gap:4px;list-style:none;margin:0;padding:0}
   .menu a{display:block;padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:500}
   .menu a:hover{background:var(--olive-soft);color:var(--text)}
@@ -43,7 +43,9 @@
   /* Portada */
   .hero{background:linear-gradient(160deg,var(--olive-dark),var(--olive));color:#fff}
   @media (prefers-color-scheme: dark){ .hero{background:linear-gradient(160deg,#2a3516,#3d4d20)} }
-  .hero .wrap{padding-top:80px;padding-bottom:72px}
+  .hero .wrap{padding-top:72px;padding-bottom:72px;display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}
+  .hero-photo{justify-self:center;width:min(340px,80vw);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:6px solid rgba(255,255,255,.85);box-shadow:0 24px 50px -20px rgba(0,0,0,.55)}
+  @media (max-width:820px){ .hero .wrap{grid-template-columns:1fr;gap:32px;padding-top:48px} .hero-photo{width:200px;order:-1;justify-self:start} }
   .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);font-weight:600;font-size:14px;padding:5px 14px;border-radius:999px}
   h1{font-size:clamp(34px,5.5vw,58px);line-height:1.08;margin:18px 0 14px;letter-spacing:-.02em}
   .lead{font-size:clamp(17px,2vw,20px);opacity:.9;max-width:660px;margin:0 0 30px}
@@ -105,7 +107,7 @@
 <header>
   <div class="wrap">
     <nav aria-label="Principal">
-      <a class="brand" href="#inicio"><span class="logo" aria-hidden="true">PZ</span><span class="brand-name">Pablo Zenteno</span></a>
+      <a class="brand" href="#inicio"><img class="avatar" src="img/avatar.jpg" alt="Pablo Zenteno" width="38" height="38"><span class="brand-name">Pablo Zenteno</span></a>
       <ul class="menu">
         <li><a href="#software">Software</a></li>
         <li class="hide-sm"><a href="#sobre-mi">Sobre mí</a></li>
@@ -118,6 +120,7 @@
 <main>
   <div class="hero" id="inicio">
     <div class="wrap">
+      <div>
       <span class="eyebrow">🇨🇱 Desarrollador independiente chileno</span>
       <h1>Hola, soy<br>Pablo Zenteno.</h1>
       <p class="lead">Creo software para Windows y Android pensado para el día a día: herramientas útiles, rápidas y hechas con cariño, desde Chile.</p>
@@ -125,6 +128,8 @@
         <a class="btn btn-light" href="#software">Ver mi software</a>
         <a class="btn btn-outline" href="#contacto">Contáctame</a>
       </div>
+      </div>
+      <img class="hero-photo" src="img/pablo.jpg" alt="Foto de Pablo Zenteno" width="720" height="720">
     </div>
   </div>
 
