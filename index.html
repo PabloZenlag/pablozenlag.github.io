@@ -3,83 +3,98 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pablo Zenteno — Desarrollo independiente</title>
-<meta name="description" content="Aplicaciones para Android y programas para Windows creados por Pablo Zenteno, desarrollador independiente.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f766e'/><text x='50%25' y='56%25' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle' dominant-baseline='middle'>PZ</text></svg>">
+<title>Pablo Zenteno — Desarrollador independiente chileno</title>
+<meta name="description" content="Pablo Zenteno, desarrollador independiente chileno. Software para Windows y Android: TaoPos (punto de venta y comandas para restaurantes) y AndroFM.">
+<meta property="og:title" content="Pablo Zenteno — Desarrollador independiente chileno">
+<meta property="og:description" content="Software para Windows y Android: TaoPos para restaurantes y AndroFM.">
+<meta name="theme-color" content="#556b2f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23556b2f'/><text x='50%25' y='56%25' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle' dominant-baseline='middle'>PZ</text></svg>">
 <style>
   :root{
-    --bg:#f7f7f5; --surface:#ffffff; --text:#1c1f23; --muted:#5d6670;
-    --line:#e3e5e8; --accent:#0f766e; --accent-ink:#ffffff; --accent-soft:#e6f3f1;
-    --radius:16px; --max:1080px;
+    --bg:#f7f7f1; --surface:#ffffff; --text:#22261c; --muted:#5f6653;
+    --line:#e2e4d6; --olive:#556b2f; --olive-dark:#3d4d20; --olive-ink:#ffffff;
+    --olive-soft:#eceee0; --gold:#b08d3c;
+    --radius:18px; --max:1100px;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#111417; --surface:#191d21; --text:#e9ecef; --muted:#9aa4ad;
-      --line:#2a3037; --accent:#2dd4bf; --accent-ink:#06201d; --accent-soft:#16302d;
+      --bg:#14160f; --surface:#1c1f16; --text:#ecefe3; --muted:#a3aa92;
+      --line:#2e3324; --olive:#9fb468; --olive-dark:#7f9447; --olive-ink:#141a08;
+      --olive-soft:#262c1a; --gold:#d4b468;
     }
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-  a{color:var(--accent)}
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  a{color:var(--olive)}
+  .wrap{max-width:var(--max);margin:0 auto;padding-left:20px;padding-right:20px}
 
   /* Navegación */
   header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
   nav{display:flex;align-items:center;justify-content:space-between;height:64px}
   .brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:var(--text)}
-  .logo{width:34px;height:34px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:14px;font-weight:800}
+  .logo{width:36px;height:36px;border-radius:10px;background:var(--olive);color:var(--olive-ink);display:grid;place-items:center;font-size:14px;font-weight:800}
   .menu{display:flex;gap:4px;list-style:none;margin:0;padding:0}
   .menu a{display:block;padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:500}
-  .menu a:hover{background:var(--accent-soft);color:var(--text)}
-  @media (max-width:640px){ .menu li.hide-sm{display:none} .menu a{padding:8px 8px;font-size:15px} }
+  .menu a:hover{background:var(--olive-soft);color:var(--text)}
+  @media (max-width:640px){ .menu li.hide-sm{display:none} .menu a{padding:8px;font-size:15px} }
   @media (max-width:420px){ .brand-name{display:none} }
 
   /* Portada */
-  .hero{padding-top:72px;padding-bottom:56px}
-  .eyebrow{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:14px;padding:4px 12px;border-radius:999px}
-  h1{font-size:clamp(32px,5vw,52px);line-height:1.1;margin:16px 0 12px;letter-spacing:-.02em}
-  .lead{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:640px;margin:0 0 28px}
+  .hero{background:linear-gradient(160deg,var(--olive-dark),var(--olive));color:#fff}
+  @media (prefers-color-scheme: dark){ .hero{background:linear-gradient(160deg,#2a3516,#3d4d20)} }
+  .hero .wrap{padding-top:80px;padding-bottom:72px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);font-weight:600;font-size:14px;padding:5px 14px;border-radius:999px}
+  h1{font-size:clamp(34px,5.5vw,58px);line-height:1.08;margin:18px 0 14px;letter-spacing:-.02em}
+  .lead{font-size:clamp(17px,2vw,20px);opacity:.9;max-width:660px;margin:0 0 30px}
   .actions{display:flex;flex-wrap:wrap;gap:12px}
   .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid transparent;font-size:16px}
-  .btn-primary{background:var(--accent);color:var(--accent-ink)}
-  .btn-primary:hover{filter:brightness(1.08)}
+  .btn-light{background:#fff;color:#3d4d20}
+  .btn-light:hover{background:#f0f2e6}
+  .btn-outline{border-color:rgba(255,255,255,.5);color:#fff}
+  .btn-outline:hover{background:rgba(255,255,255,.1)}
+  .btn-primary{background:var(--olive);color:var(--olive-ink)}
+  .btn-primary:hover{background:var(--olive-dark)}
   .btn-ghost{border-color:var(--line);color:var(--text);background:var(--surface)}
-  .btn-ghost:hover{border-color:var(--accent)}
-  .btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
+  .btn-ghost:hover{border-color:var(--olive)}
 
   /* Secciones */
-  section{padding:56px 0;border-top:1px solid var(--line)}
-  h2{font-size:clamp(24px,3vw,32px);margin:0 0 8px;letter-spacing:-.01em}
-  .sub{color:var(--muted);margin:0 0 28px}
+  section{padding:64px 0}
+  section + section{border-top:1px solid var(--line)}
+  h2{font-size:clamp(26px,3vw,34px);margin:0 0 8px;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0 0 32px;max-width:640px}
 
-  /* Ficha de app */
-  .app{display:grid;grid-template-columns:1fr 1fr;gap:32px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
-  @media (max-width:800px){ .app{grid-template-columns:1fr} }
-  .app-head{display:flex;gap:16px;align-items:center;margin-bottom:12px}
-  .app-icon{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,var(--accent),#0891b2);display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;flex:none}
-  .app h3{margin:0;font-size:24px}
-  .tag{font-size:13px;color:var(--muted)}
-  .specs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0;padding:0;list-style:none}
-  .specs li{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
-  .specs b{display:block;color:var(--muted);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
-  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-content:start}
-  .shot{aspect-ratio:9/19;border-radius:14px;border:1px dashed var(--line);background:var(--bg);display:grid;place-items:center;color:var(--muted);font-size:13px;text-align:center;padding:8px}
-  .shot img{width:100%;height:100%;object-fit:cover;border-radius:14px}
-  details{margin-top:16px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--bg)}
-  summary{cursor:pointer;font-weight:600}
-  details ol{margin:10px 0 4px;padding-left:20px;color:var(--muted)}
+  /* Productos */
+  .products{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  @media (max-width:820px){ .products{grid-template-columns:1fr} }
+  .product{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column}
+  .product.featured{border-color:var(--olive);box-shadow:0 10px 30px -18px var(--olive)}
+  .p-head{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+  .p-icon{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;flex:none;background:linear-gradient(135deg,var(--olive-dark),var(--olive))}
+  .p-icon.gold{background:linear-gradient(135deg,#8a6d27,var(--gold))}
+  .product h3{margin:0;font-size:24px}
+  .platforms{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+  .chip{font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--olive-soft);color:var(--olive)}
+  .status{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-left:auto;align-self:flex-start;white-space:nowrap}
+  .status.soon{background:#f6ecd2;color:#7a5c12}
+  @media (prefers-color-scheme: dark){ .status.soon{background:#3a3018;color:#e6c97a} }
+  .features{list-style:none;padding:0;margin:16px 0 24px;display:grid;gap:8px}
+  .features li{padding-left:28px;position:relative}
+  .features li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:6px;background:var(--olive-soft);color:var(--olive);font-size:13px;font-weight:800;display:grid;place-items:center;margin-top:2px}
+  .product .actions{margin-top:auto}
 
-  /* Windows: próximamente */
-  .soon{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;gap:20px;align-items:center}
-  .soon .app-icon{background:linear-gradient(135deg,#475569,#64748b)}
-  @media (max-width:560px){ .soon{flex-direction:column;align-items:flex-start} }
-
-  /* Sobre mí y contacto */
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-  @media (max-width:800px){ .grid2{grid-template-columns:1fr} }
+  /* Sobre mí */
+  .about{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:start}
+  @media (max-width:820px){ .about{grid-template-columns:1fr} }
   .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
   .card h3{margin-top:0}
+  .facts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .facts li{display:flex;gap:12px;align-items:center}
+  .facts span{font-size:22px;width:32px;text-align:center}
+
+  /* Contacto */
+  .contact{background:var(--olive-soft);border-radius:var(--radius);padding:36px;text-align:center}
+  .contact .actions{justify-content:center}
 
   footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
   footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
@@ -92,8 +107,7 @@
     <nav aria-label="Principal">
       <a class="brand" href="#inicio"><span class="logo" aria-hidden="true">PZ</span><span class="brand-name">Pablo Zenteno</span></a>
       <ul class="menu">
-        <li><a href="#android">Android</a></li>
-        <li><a href="#windows">Windows</a></li>
+        <li><a href="#software">Software</a></li>
         <li class="hide-sm"><a href="#sobre-mi">Sobre mí</a></li>
         <li><a href="#contacto">Contacto</a></li>
       </ul>
@@ -101,99 +115,84 @@
   </div>
 </header>
 
-<main id="inicio">
-  <div class="wrap hero">
-    <span class="eyebrow">Desarrollo independiente</span>
-    <h1>Herramientas útiles, rápidas<br>y hechas con cariño.</h1>
-    <p class="lead">¡Hola! Soy Pablo Zenteno, desarrollador independiente. Entre código, música y experimentos digitales, creo aplicaciones para Android y programas para Windows.</p>
-    <div class="actions">
-      <a class="btn btn-primary" href="#android">Apps para Android</a>
-      <a class="btn btn-ghost" href="#windows">Programas para Windows</a>
+<main>
+  <div class="hero" id="inicio">
+    <div class="wrap">
+      <span class="eyebrow">🇨🇱 Desarrollador independiente chileno</span>
+      <h1>Hola, soy<br>Pablo Zenteno.</h1>
+      <p class="lead">Creo software para Windows y Android pensado para el día a día: herramientas útiles, rápidas y hechas con cariño, desde Chile.</p>
+      <div class="actions">
+        <a class="btn btn-light" href="#software">Ver mi software</a>
+        <a class="btn btn-outline" href="#contacto">Contáctame</a>
+      </div>
     </div>
   </div>
 
-  <!-- ANDROID -->
-  <section id="android">
+  <!-- SOFTWARE -->
+  <section id="software">
     <div class="wrap">
-      <h2>Apps para Android</h2>
-      <p class="sub">Descarga directa, sin intermediarios.</p>
+      <h2>Mi software</h2>
+      <p class="sub">Proyectos en los que estoy trabajando. Algunos están en su etapa final: muy pronto podrás descargarlos aquí.</p>
 
-      <article class="app">
-        <div>
-          <div class="app-head">
-            <div class="app-icon" aria-hidden="true">FM</div>
+      <div class="products">
+
+        <!-- TaoPos -->
+        <article class="product featured" id="taopos">
+          <div class="p-head">
+            <div class="p-icon" aria-hidden="true">TP</div>
+            <div>
+              <h3>TaoPos</h3>
+              <div class="platforms"><span class="chip">Windows</span><span class="chip">Android</span></div>
+            </div>
+            <span class="status soon">Próximamente</span>
+          </div>
+          <p>Software de punto de venta y comandas para restaurantes. Toma pedidos desde un celular o tablet Android y gestiona todo desde el computador con Windows.</p>
+          <ul class="features">
+            <li>Toma de pedidos por mesa</li>
+            <li>Envío de comandas a cocina</li>
+            <li>Funciona en Windows y Android</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-primary" href="#contacto">Quiero saber más</a>
+          </div>
+        </article>
+
+        <!-- AndroFM -->
+        <article class="product" id="androfm">
+          <div class="p-head">
+            <div class="p-icon gold" aria-hidden="true">FM</div>
             <div>
               <h3>AndroFM</h3>
-              <span class="tag">App para Android</span>
+              <div class="platforms"><span class="chip">Android</span></div>
             </div>
+            <span class="status soon">Próximamente</span>
           </div>
-          <!-- EDITAR: describe en una o dos frases qué hace la app -->
-          <p>[Describe aquí en una o dos frases qué hace AndroFM y por qué alguien debería probarla.]</p>
+          <p>Aplicación para Android. Muy pronto más detalles y el enlace de descarga.</p>
+          <div class="actions">
+            <a class="btn btn-ghost" href="#contacto">Avísame cuando esté lista</a>
+          </div>
+        </article>
 
-          <ul class="specs">
-            <li><b>Versión</b>[x.x]</li>
-            <li><b>Tamaño</b>[xx MB]</li>
-            <li><b>Requiere</b>Android [x] o superior</li>
-            <li><b>Actualizada</b>[fecha]</li>
-          </ul>
-
-          <!-- EDITAR: pon el enlace real de descarga en href (Drive, GitHub Releases o Google Play) -->
-          <a class="btn btn-primary" href="#" download>⬇ Descargar AndroFM</a>
-
-          <details>
-            <summary>¿Cómo instalar el APK?</summary>
-            <ol>
-              <li>Descarga el archivo desde el botón de arriba.</li>
-              <li>Ábrelo desde la notificación o desde la carpeta Descargas.</li>
-              <li>Si Android lo pide, permite «Instalar apps de fuentes desconocidas» solo para esta instalación.</li>
-              <li>Pulsa «Instalar» y listo.</li>
-            </ol>
-          </details>
-          <details>
-            <summary>Permisos que usa</summary>
-            <!-- EDITAR: lista los permisos reales -->
-            <ol>
-              <li>[Permiso] — [para qué lo usa]</li>
-            </ol>
-          </details>
-        </div>
-
-        <!-- EDITAR: reemplaza cada .shot por <div class="shot"><img src="captura1.png" alt="Pantalla principal de AndroFM"></div> -->
-        <div class="shots" aria-label="Capturas de pantalla">
-          <div class="shot">Captura 1</div>
-          <div class="shot">Captura 2</div>
-          <div class="shot">Captura 3</div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- WINDOWS -->
-  <section id="windows">
-    <div class="wrap">
-      <h2>Programas para Windows</h2>
-      <p class="sub">Herramientas de escritorio ligeras y directas.</p>
-      <div class="soon">
-        <div class="app-icon" aria-hidden="true">⊞</div>
-        <div>
-          <h3 style="margin:0 0 4px">Muy pronto</h3>
-          <p style="margin:0;color:var(--muted)">Estoy trabajando en nuevas herramientas para Windows. ¡Pronto estarán disponibles aquí!</p>
-        </div>
       </div>
     </div>
   </section>
 
   <!-- SOBRE MÍ -->
   <section id="sobre-mi">
-    <div class="wrap grid2">
+    <div class="wrap about">
       <div>
         <h2>Sobre mí</h2>
-        <p>No hay una gran empresa detrás de esto: solo las ganas de crear herramientas útiles y bien hechas. Cada app nace de una necesidad real, se prueba a fondo y se mejora con los comentarios de quienes la usan.</p>
+        <p>Soy Pablo Zenteno, desarrollador independiente chileno. Entre líneas de código, música y experimentos digitales, voy dando vida a mis propias aplicaciones para Android y programas para Windows.</p>
+        <p>No hay una gran empresa detrás de esto: solo las ganas de crear herramientas útiles y bien hechas. Cada proyecto nace de una necesidad real, se prueba a fondo y se mejora con los comentarios de quienes lo usan.</p>
       </div>
       <div class="card">
-        <h3>Privacidad</h3>
-        <!-- EDITAR: ajusta según lo que realmente haga tu app -->
-        <p style="margin-bottom:0">Mis aplicaciones no venden ni comparten tus datos personales. Si alguna necesita un permiso especial, se indica claramente en su ficha y se explica para qué se usa.</p>
+        <h3>En resumen</h3>
+        <ul class="facts">
+          <li><span>🇨🇱</span> Desarrollador independiente en Chile</li>
+          <li><span>🪟</span> Programas para Windows</li>
+          <li><span>🤖</span> Aplicaciones para Android</li>
+          <li><span>🍽️</span> Soluciones para restaurantes</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -201,13 +200,12 @@
   <!-- CONTACTO -->
   <section id="contacto">
     <div class="wrap">
-      <h2>Contacto</h2>
-      <p class="sub">¿Encontraste un error o tienes una sugerencia? Me encantará leerte.</p>
-      <div class="actions">
-        <!-- EDITAR: cambia por tu correo de soporte -->
-        <a class="btn btn-primary" href="mailto:soporte@ejemplo.com?subject=Consulta%20desde%20la%20web">✉ Escríbeme</a>
-        <!-- EDITAR: enlace a tu GitHub u otra red, o borra esta línea -->
-        <a class="btn btn-ghost" href="#">GitHub</a>
+      <div class="contact">
+        <h2>¿Conversamos?</h2>
+        <p class="sub" style="margin:0 auto 24px">¿Tienes un restaurante y te interesa TaoPos, encontraste un error o tienes una idea? Escríbeme.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/PabloZenlag" target="_blank" rel="noopener">Mi GitHub</a>
+        </div>
       </div>
     </div>
   </section>
@@ -215,7 +213,7 @@
 
 <footer>
   <div class="wrap">
-    <span>© <span id="y"></span> Pablo Zenteno · Desarrollo independiente</span>
+    <span>© <span id="y"></span> Pablo Zenteno · Desarrollador independiente · Chile</span>
     <a href="#inicio">Volver arriba ↑</a>
   </div>
 </footer>
