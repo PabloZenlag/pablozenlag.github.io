@@ -2,7 +2,7 @@
   /* ===== CONFIGURACIÓN DE VENTA =====
      CHECKOUT: pega aquí el enlace de pago de tu producto (Gumroad, Lemon Squeezy, etc.).
      PRICE:    el precio que se muestra en el botón, por ejemplo "$4.990". Déjalo vacío para no mostrarlo. */
-  var CHECKOUT = "";  // Solo enlaces https:// de la plataforma de pago
+  var CHECKOUT = "https://payhip.com/b/1ZcXO";  // Solo enlaces https:// de la plataforma de pago
   var PRICE = "";
 
   var btns=[document.getElementById('buy')].concat([].slice.call(document.querySelectorAll('[data-buy]')));
