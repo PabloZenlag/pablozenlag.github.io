@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; frame-src https://w.soundcloud.com; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Andro FM — Sintetizador FM para Android</title>
@@ -44,11 +44,11 @@
 
       <p>Si buscas ese sonido clásico, filudo o cálido de los 80 en el bolsillo —sin tener que andar cargando un teclado gigante a todos lados—, AndroFM tiene la artillería completa para darle ese toque mítico a tu música.</p>
 
-      <a class="listen" href="https://on.soundcloud.com/8zLtikZihHFwwzMKVs" target="_blank" rel="noopener">
-        <span class="sc-ico" aria-hidden="true">🎧</span>
-        <span><b>Escucha cómo suena</b><small>Demos de AndroFM en SoundCloud</small></span>
-        <span class="sc-go" aria-hidden="true">▶</span>
-      </a>
+      <section class="listen">
+        <h2>🎧 Escucha cómo suena</h2>
+        <iframe class="sc-player" title="Demo de AndroFM en SoundCloud" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/pablo-zenteno-880037092/demo-sound-androfm&amp;color=%23b8e43a&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false" loading="lazy" allow="autoplay" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <a class="sc-link" href="https://soundcloud.com/pablo-zenteno-880037092/demo-sound-androfm" target="_blank" rel="noopener">Abrir en SoundCloud ↗</a>
+      </section>
 
       <div class="buy"><a class="cta" id="buy" href="#">⬇ Descargar aquí <span class="price" id="price" hidden></span></a></div>
     </div>
